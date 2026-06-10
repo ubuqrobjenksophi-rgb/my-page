@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨倩，我们在一起吧</title>
+    <style>
+        /* ================= 基础重置与排版 ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { overflow-x: hidden; scroll-behavior: smooth; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; position: relative; overflow: hidden; }
+
+        /* ================= 区块一：初见·清新极简风 ================= */
+        #section-minimalist { background-color: #FAFCFA; color: #333; }
+        .min-title { color: #A2D5C6; font-size: 2.5rem; font-weight: 300; letter-spacing: 2px; opacity: 0; transform: translateY(20px); transition: all 1.5s ease; }
+        .min-desc { color: #888; font-size: 1.1rem; margin-top: 20px; opacity: 0; transform: translateY(20px); transition: all 1.5s ease 0.5s; }
+        .visible { opacity: 1; transform: translateY(0); }
+
+        /* ================= 区块二：热恋·赛博朋克风 ================= */
+        #section-cyberpunk { background-color: #050510; color: #fff; font-family: 'Courier New', Courier, monospace; }
+        .cyber-text { font-size: 3rem; font-weight: bold; position: relative; text-shadow: 2px 0 #FF00EA, -2px 0 #00FFFF; animation: glitch 2s infinite alternate; }
+        .cyber-desc { color: #A9A9B3; margin-top: 20px; font-size: 1.2rem; letter-spacing: 1px; }
+        @keyframes glitch {
+            0% { transform: skew(0deg); text-shadow: 2px 0 #FF00EA, -2px 0 #00FFFF; }
+            20% { transform: skew(-5deg); text-shadow: -2px 0 #FF00EA, 2px 0 #00FFFF; }
+            21% { transform: skew(0deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        /* ================= 区块三：相伴·新中式古典风 ================= */
+        #section-neo-chinese { background: linear-gradient(135deg, #FDFBF7 0%, #EAE4D9 100%); font-family: 'STSong', 'SimSun', serif; color: #3A3A3A; }
+        .ink-title { font-size: 2.8rem; letter-spacing: 8px; margin-bottom: 20px; }
+        .ink-desc { font-size: 1.3rem; line-height: 2; writing-mode: vertical-rl; text-orientation: upright; height: 200px; }
+        .falling-petal { position: absolute; background-color: #EFA6A2; border-radius: 50% 0 50% 0; opacity: 0.6; animation: fall linear infinite; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* ================= 区块四：告白·现代梦幻风 ================= */
+        #section-dreamy { background: radial-gradient(circle at center, #FFDDE1 0%, #EE9CA7 100%); }
+        .typewriter-text { font-size: 2.5rem; color: #fff; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.1); min-height: 60px; border-right: 3px solid #fff; animation: blink 0.7s infinite; margin-bottom: 40px; }
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        .btn-group { display: flex; gap: 20px; position: relative; min-width: 300px; justify-content: center; height: 50px; }
+        button { padding: 12px 30px; font-size: 1.2rem; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; transition: background 0.3s, transform 0.1s; outline: none; }
+        #btn-yes { background-color: #FF4757; color: white; box-shadow: 0 8px 20px rgba(255,71,87,0.4); z-index: 10; }
+        #btn-yes:hover { background-color: #FF6B81; transform: scale(1.05); }
+        #btn-no { background-color: rgba(255,255,255,0.8); color: #FF4757; position: absolute; right: 0; z-index: 10; transition: top 0.2s ease, left 0.2s ease; }
+
+        /* 撒花特效容器 */
+        #confetti-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; display: none; }
+        .confetti-piece { position: absolute; width: 10px; height: 20px; background: #fff; animation: confettiFall cubic-bezier(.37,0,.63,1) forwards; }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 区块一：初见 -->
+    <section id="section-minimalist">
+        <h1 class="min-title observer-item">初见，如沐春风</h1>
+        <p class="min-desc observer-item">那天的阳光刚刚好，你出现的那一刻，我的世界有了焦点。</p>
+    </section>
+
+    <!-- 区块二：热恋 -->
+    <section id="section-cyberpunk">
+        <div class="cyber-text">SYSTEM OVERRIDE</div>
+        <div class="cyber-desc">理智在遇到你之后宣告瓦解。我的心跳代码，只为你高频共振。</div>
+    </section>
+
+    <!-- 区块三：相伴 -->
+    <section id="section-neo-chinese">
+        <h1 class="ink-title">时光清浅，许你安然</h1>
+        <div class="ink-desc">不求烈火烹油，但愿细水长流。执子之手，岁岁年年。</div>
+        <!-- 花瓣由JS生成 -->
+    </section>
+
+    <!-- 区块四：告白 -->
+    <section id="section-dreamy">
+        <div class="typewriter-text" id="typewriter"></div>
+        <div class="btn-group">
+            <button id="btn-yes">我愿意</button>
+            <button id="btn-no">再想想</button>
+        </div>
+    </section>
+
+    <!-- 撒花容器 -->
+    <div id="confetti-container"></div>
+
+    <script>
+        // ================= 1. 滚动监听与淡入动画 (区块一) =================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        document.querySelectorAll('.observer-item').forEach(el => observer.observe(el));
+
+        // ================= 2. 生成中式落花 (区块三) =================
+        const sectionNeo = document.getElementById('section-neo-chinese');
+        for(let i=0; i<15; i++) {
+            let petal = document.createElement('div');
+            petal.className = 'falling-petal';
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+            petal.style.animationDelay = Math.random() * 2 + 's';
+            sectionNeo.appendChild(petal);
+        }
+
+        // ================= 3. 告白打字机效果 (区块四) =================
+        const sectionDreamy = document.getElementById('section-dreamy');
+        const typewriterEl = document.getElementById('typewriter');
+        const finalMessage = "杨倩，我们在一起吧";
+        let typeIndex = 0;
+        let typingStarted = false;
+
+        const typeWriterObserver = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && !typingStarted) {
+                typingStarted = true;
+                type();
+            }
+        });
+        typeWriterObserver.observe(sectionDreamy);
+
+        function type() {
+            if (typeIndex < finalMessage.length) {
+                typewriterEl.innerHTML += finalMessage.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(type, 200); // 打字速度
+            }
+        }
+
+        // ================= 4. 核心交互：躲避按钮 =================
+        const btnNo = document.getElementById('btn-no');
+        const btnGroup = document.querySelector('.btn-group');
+
+        // 鼠标悬停或点击时逃跑
+        const runAway = () => {
+            // 获取容器的边界
+            const containerRect = btnGroup.getBoundingClientRect();
+            // 设定随机移动的范围 (相对于其父容器 btn-group)
+            const randomX = Math.floor(Math.random() * 200) - 100; // -100px 到 100px
+            const randomY = Math.floor(Math.random() * 200) - 100; // -100px 到 100px
+ 
+            btnNo.style.position = 'absolute';
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        };
+
+        btnNo.addEventListener('mouseover', runAway);
+        btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); runAway(); });
+
+        // ================= 5. 核心交互：撒花与成功提示 =================
+        const btnYes = document.getElementById('btn-yes');
+        const confettiContainer = document.getElementById('confetti-container');
+
+        btnYes.addEventListener('click', () => {
+            confettiContainer.style.display = 'block';
+            createConfetti();
+            setTimeout(() => {
+                alert("太好啦！杨倩，余生请多指教。 ❤️");
+            }, 500);
+        });
+
+        function createConfetti() {
+            const colors = ['#FF4757', '#FFA502', '#2ED573', '#1E90FF', '#FF6B81'];
+            for(let i=0; i<100; i++) {
+                let piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = Math.random() * 2 + 2 + 's';
+                piece.style.animationDelay = Math.random() * 0.5 + 's';
+                confettiContainer.appendChild(piece);
+            }
+        }
+    </script>
+</body>
+</html>
